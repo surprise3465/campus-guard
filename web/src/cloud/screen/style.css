@@ -1,0 +1,5 @@
+/* 大屏深色基线占位，后续替换为 1920×1080 栅格系统 */
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #0b0f14; color: #e6edf3; font-family: system-ui, sans-serif; }
+.screen-root { min-height: 100vh; display: grid; place-items: center; text-align: center; }

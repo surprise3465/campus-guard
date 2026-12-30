@@ -1,0 +1,5 @@
+/* 管理台浅色基线占位，后续接入 Element Plus 主题定制 */
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #f5f7fa; color: #1f2329; font-family: system-ui, sans-serif; }
+.console-root { min-height: 100vh; display: grid; place-items: center; text-align: center; gap: 12px; }

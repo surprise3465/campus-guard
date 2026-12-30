@@ -1,0 +1,10 @@
+fastapi>=0.110
+uvicorn[standard]>=0.27
+numpy>=1.26
+opencv-python>=4.8
+pillow>=10
+
+# 仅 RK3588 板上需要（x86 / WSL 转换机不装）：
+# rknn-toolkit-lite2==2.3.2
+# 对照实验用（非主链路）：
+# onnxruntime>=1.16

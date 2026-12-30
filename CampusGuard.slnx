@@ -1,0 +1,5 @@
+<Solution>
+  <Folder Name="/cloud/">
+    <Project Path="cloud/CampusGuard.Api/CampusGuard.Api.csproj" />
+  </Folder>
+</Solution>
