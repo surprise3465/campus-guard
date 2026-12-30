@@ -13,6 +13,10 @@ export default defineConfig({
     port: 5173,
     proxy: {
       '/api': { target: 'http://127.0.0.1:8080', changeOrigin: true },
+      // SignalR 实时通知：必须开 ws
+      '/hubs': { target: 'http://127.0.0.1:8080', changeOrigin: true, ws: true },
+      // 事件快照静态文件
+      '/uploads': { target: 'http://127.0.0.1:8080', changeOrigin: true },
     },
   },
   build: {
