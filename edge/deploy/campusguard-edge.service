@@ -1,0 +1,12 @@
+[Unit]
+Description=CampusGuard Edge Stack (MediaMTX + ffmpeg + edge-agent)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/bin/campusguard-edge-stack.sh
+
+[Install]
+WantedBy=multi-user.target

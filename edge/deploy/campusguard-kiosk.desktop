@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=CampusGuard Edge HMI
+Comment=Chromium kiosk on http://127.0.0.1:8000/
+Exec=/usr/local/bin/campusguard-kiosk.sh
+Terminal=false
+X-GNOME-Autostart-enabled=true
+OnlyShowIn=XFCE;

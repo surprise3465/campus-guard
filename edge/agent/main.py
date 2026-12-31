@@ -41,6 +41,11 @@ def _build_cloud_sync() -> CloudSyncService | None:
     data_dir = os.getenv("CAMPUS_GUARD_DATA_DIR", str(Path(__file__).resolve().parent / "data"))
     heartbeat_interval = float(os.getenv("CAMPUS_GUARD_HEARTBEAT_INTERVAL", "5"))
     event_interval = float(os.getenv("CAMPUS_GUARD_EVENT_INTERVAL", "4"))
+    engine_name = os.getenv("CAMPUS_GUARD_ENGINE", "mock").strip().lower()
+    model_path = os.getenv("CAMPUS_GUARD_MODEL_PATH", "/root/campus-guard-edge/models/best-rk3588.rknn")
+    frame_dir = os.getenv("CAMPUS_GUARD_FRAME_DIR") or None
+    rtsp_url = os.getenv("CAMPUS_GUARD_RTSP_URL") or None
+    core_mask = int(os.getenv("CAMPUS_GUARD_CORE_MASK", "0"))
     return CloudSyncService(
         url,
         node_id,
@@ -48,6 +53,11 @@ def _build_cloud_sync() -> CloudSyncService | None:
         agent_version=AGENT_VERSION,
         heartbeat_interval=heartbeat_interval,
         event_interval=event_interval,
+        engine_name=engine_name,
+        model_path=model_path,
+        frame_dir=frame_dir,
+        rtsp_url=rtsp_url,
+        core_mask=core_mask,
     )
 
 
@@ -71,11 +81,12 @@ app = FastAPI(title="CampusGuard Edge Agent", version=AGENT_VERSION, lifespan=li
 @app.get("/health")
 def health():
     sync_state = cloud_sync.snapshot_state() if cloud_sync is not None else {"enabled": False}
+    active_engine = cloud_sync.engine if cloud_sync is not None else engine
     return {
         "status": "ok",
         "version": AGENT_VERSION,
-        "engine": type(engine).__name__,
-        "engine_loaded": engine.loaded,
+        "engine": type(active_engine).__name__,
+        "engine_loaded": bool(getattr(active_engine, "loaded", True)),
         "uptime_s": round(time.time() - STARTED, 1),
         "cloud": sync_state,
     }
