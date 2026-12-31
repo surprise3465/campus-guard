@@ -19,3 +19,4 @@ __pycache__/
 *.db-wal
 *.mp4
 **/wwwroot/uploads/
+edge/agent/data/

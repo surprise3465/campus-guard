@@ -44,3 +44,18 @@ pip install -r requirements.txt   # WSL2 已装 fastapi / uvicorn
 python main.py
 # http://localhost:8000/health
 ```
+
+接入云端（心跳 / 配置拉取 / Mock 事件与快照上报）——节点需先在云端创建并拿到 GUID：
+
+```bash
+export CAMPUS_GUARD_CLOUD_URL=http://<云端IP>:8080   # WSL2 访问 Windows 可用默认网关 IP
+export CAMPUS_GUARD_NODE_ID=<节点GUID>
+python main.py
+# 本地接口：/health  /api/local/config  /api/local/events
+```
+
+端到端验证（WSL2，需云端已监听 0.0.0.0:8080）：
+
+```bash
+python3 edge/tests/e2e_cloud_sync.py --cloud http://172.28.208.1:8080
+```
