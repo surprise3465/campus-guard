@@ -10,6 +10,7 @@
     "typecheck": "vue-tsc --noEmit"
   },
   "dependencies": {
+    "@microsoft/signalr": "^11.0.0",
     "axios": "^1.7.7",
     "element-plus": "^2.8.8",
     "pinia": "^2.2.6",

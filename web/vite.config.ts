@@ -3,7 +3,14 @@ import vue from '@vitejs/plugin-vue'
 import { resolve } from 'node:path'
 
 // 多入口 MPA：screen（指挥大屏）/ console（管理台）/ edge（边缘本地屏）
-// 报告 §10.4 定稿；ECharts / Leaflet / vue-router 在页面阶段接入并在各自 main.ts 注册。
+const proxy = {
+  '/api': { target: 'http://127.0.0.1:8080', changeOrigin: true },
+  // SignalR 实时通知：必须开 ws
+  '/hubs': { target: 'http://127.0.0.1:8080', changeOrigin: true, ws: true },
+  // 事件快照静态文件
+  '/uploads': { target: 'http://127.0.0.1:8080', changeOrigin: true },
+}
+
 export default defineConfig({
   plugins: [vue()],
   resolve: {
@@ -11,13 +18,12 @@ export default defineConfig({
   },
   server: {
     port: 5173,
-    proxy: {
-      '/api': { target: 'http://127.0.0.1:8080', changeOrigin: true },
-      // SignalR 实时通知：必须开 ws
-      '/hubs': { target: 'http://127.0.0.1:8080', changeOrigin: true, ws: true },
-      // 事件快照静态文件
-      '/uploads': { target: 'http://127.0.0.1:8080', changeOrigin: true },
-    },
+    proxy,
+  },
+  preview: {
+    host: '0.0.0.0',
+    port: 4173,
+    proxy,
   },
   build: {
     rollupOptions: {
