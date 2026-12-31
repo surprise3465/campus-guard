@@ -59,3 +59,16 @@ python main.py
 ```bash
 python3 edge/tests/e2e_cloud_sync.py --cloud http://172.28.208.1:8080
 ```
+
+真实 RKNN + RTSP（RK3588）：
+
+```bash
+export CAMPUS_GUARD_ENGINE=rknn
+export CAMPUS_GUARD_MODEL_PATH=/root/campus-guard-edge/models/best-rk3588.rknn
+export CAMPUS_GUARD_RTSP_URL=rtsp://127.0.0.1:8554/cam0   # 或 CAMPUS_GUARD_FRAME_DIR=<样例帧目录>
+python3 main.py
+```
+
+## 文档
+
+- [阶段性成果总结](docs/阶段性成果总结.md)：总体架构、已完成模块、实验数据、验证记录、板端部署与踩坑经验。
