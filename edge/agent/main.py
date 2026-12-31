@@ -106,4 +106,5 @@ if __name__ == "__main__":
     import uvicorn
 
     port = int(os.getenv("CAMPUS_GUARD_EDGE_PORT", "8000"))
-    uvicorn.run("main:app", host="0.0.0.0", port=port, reload=False)
+    # 仅提供 HTTP 接口，禁用 WebSocket 协议实现（避免与系统旧版 websockets 包冲突）
+    uvicorn.run("main:app", host="0.0.0.0", port=port, reload=False, ws="none")
